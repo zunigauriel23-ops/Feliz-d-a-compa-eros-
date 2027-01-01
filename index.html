@@ -1,1 +1,436 @@
-<html><head><meta content="text/html; charset=UTF-8" http-equiv="content-type"><style type="text/css">ol{margin:0;padding:0}table td,table th{padding:0}.c1{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:left;height:11pt}.c0{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:11pt;font-family:"Arial";font-style:normal}.c2{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:left}.c3{background-color:#ffffff;max-width:451.4pt;padding:72pt 72pt 72pt 72pt}.title{padding-top:0pt;color:#000000;font-size:26pt;padding-bottom:3pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}.subtitle{padding-top:0pt;color:#666666;font-size:15pt;padding-bottom:16pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}li{color:#000000;font-size:11pt;font-family:"Arial"}p{margin:0;color:#000000;font-size:11pt;font-family:"Arial"}h1{padding-top:20pt;color:#000000;font-size:20pt;padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h2{padding-top:18pt;color:#000000;font-size:16pt;padding-bottom:6pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h3{padding-top:16pt;color:#434343;font-size:14pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h4{padding-top:14pt;color:#666666;font-size:12pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h5{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:left}h6{padding-top:12pt;color:#666666;font-size:11pt;padding-bottom:4pt;font-family:"Arial";line-height:1.15;page-break-after:avoid;font-style:italic;orphans:2;widows:2;text-align:left}</style></head><body class="c3 doc-content"><p class="c2"><span class="c0">&lt;!DOCTYPE html&gt;</span></p><p class="c2"><span class="c0">&lt;html lang=&quot;es&quot;&gt;</span></p><p class="c2"><span class="c0">&lt;head&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;meta charset=&quot;UTF-8&quot; /&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;title&gt;Carta Interactiva de A&ntilde;o Nuevo&lt;/title&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;style&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; :root {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; --bg-1: #090d1a;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; --gold: #f5c96b;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; --gold-soft: #ffe8ad;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; --paper: #fffaf0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; --ink: #221c29;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; --accent: #d9485f;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; * { box-sizing: border-box; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; html, body {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; margin: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; min-height: 100%;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-family: &quot;Segoe UI&quot;, system-ui, -apple-system, sans-serif;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: radial-gradient(circle at top, #1d2240 0%, var(--bg-1) 58%, #05070e 100%);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: var(--paper);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; overflow-x: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; #fx-canvas {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: fixed;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; inset: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: 100vw;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; height: 100vh;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; pointer-events: none;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; z-index: 1;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; #hug-rain {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: fixed;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; inset: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: 100vw;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; height: 100vh;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; pointer-events: none;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; z-index: 2;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; overflow: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .hug-drop {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: absolute;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; top: -120px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; will-change: transform;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; animation: hugFall linear infinite;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; @keyframes hugFall {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; 0% { transform: translate3d(0, -120px, 0) rotate(var(--rot-start, -8deg)); opacity: 0; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; 10% { opacity: 0.96; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; 90% { opacity: 0.96; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; 100% { transform: translate3d(var(--drift, 40px), calc(100vh + 160px), 0) rotate(var(--rot-end, 12deg)); opacity: 0; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .app {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: relative;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; z-index: 3;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; min-height: 100vh;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; display: flex;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; flex-direction: column;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; align-items: center;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 44px 18px 96px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; gap: 44px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .stage {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: min(760px, 95vw);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; perspective: 1600px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; margin-top: 24px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .card-3d {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: 100%;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: relative;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; transform-style: preserve-3d;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .card-face {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: 100%;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; backface-visibility: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; -webkit-backface-visibility: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border-radius: 24px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; overflow: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .envelope-front {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: linear-gradient(160deg, #2b1d38 0%, #1b172b 55%, #121020 100%);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border: 2px solid rgba(245, 201, 107, 0.55);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 68px 28px 54px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; text-align: center;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: relative;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; cursor: pointer;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .flap {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: absolute;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; top: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; left: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; right: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; height: 120px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: linear-gradient(180deg, #b52b45 0%, #7c182c 100%);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; clip-path: polygon(0 0, 100% 0, 50% 100%);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border-bottom: 2px solid var(--gold);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; pointer-events: none;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .seal {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: 78px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; height: 78px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; margin: 28px auto 22px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border-radius: 50%;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: radial-gradient(circle at 30% 30%, #ff8394, var(--accent) 65%, #7c182c 100%);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border: 3px solid var(--gold);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; display: grid;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; place-items: center;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-size: 2rem;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; box-shadow: 0 10px 28px rgba(217, 72, 95, 0.45);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: relative;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; z-index: 2;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .outside-message {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-size: clamp(1.25rem, 3vw, 1.9rem);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; line-height: 1.42;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-weight: 700;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: var(--gold-soft);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; max-width: 620px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; margin: 0 auto 26px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .open-cta {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; appearance: none;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border: 1px solid rgba(255, 224, 150, 0.7);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: linear-gradient(135deg, #e05263, #b52b45);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: #fff;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 13px 26px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border-radius: 999px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-size: 1rem;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-weight: 600;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; cursor: pointer;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .letter-inside {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: absolute;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; top: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; left: 0;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; transform: rotateY(180deg);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: var(--paper);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: var(--ink);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border: 3px solid var(--gold);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 36px 28px 40px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; visibility: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; pointer-events: none;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; text-align: center;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .card-3d.is-open { transform: rotateY(180deg); }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .card-3d.is-open .envelope-front { visibility: hidden; pointer-events: none; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .card-3d.is-open .letter-inside { position: relative; visibility: visible; pointer-events: auto; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .letter-title {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; margin: 0 0 12px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-size: clamp(1.5rem, 3.2vw, 2.2rem);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: #7c182c;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .letter-text {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; margin: 0 auto 22px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; max-width: 560px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-size: 1.05rem;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; line-height: 1.6;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .close-btn {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; appearance: none;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border: 1px solid rgba(124, 24, 44, 0.35);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: #fff4dc;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: #7c182c;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 10px 20px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border-radius: 999px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-weight: 600;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; cursor: pointer;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .below-section {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: min(920px, 95vw);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: relative;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; z-index: 4;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .album-grid {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; display: grid;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; gap: 18px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .photo-card {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: var(--paper);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; color: var(--ink);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border: 2px solid rgba(245, 201, 107, 0.65);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; border-radius: 16px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; overflow: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; display: flex;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; flex-direction: column;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .photo-frame {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; position: relative;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; aspect-ratio: 4 / 5;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; background: #181824;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; overflow: hidden;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .photo-frame img {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; width: 100%;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; height: 100%;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; object-fit: cover;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; display: block;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; .photo-caption {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; padding: 12px 14px;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-size: 0.92rem;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; line-height: 1.4;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; font-weight: 500;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c2"><span class="c0">&nbsp; &lt;/style&gt;</span></p><p class="c2"><span class="c0">&lt;/head&gt;</span></p><p class="c2"><span class="c0">&lt;body&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;canvas id=&quot;fx-canvas&quot;&gt;&lt;/canvas&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;div id=&quot;hug-rain&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &lt;main class=&quot;app&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &lt;section class=&quot;stage&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &lt;div id=&quot;card-3d&quot; class=&quot;card-3d&quot; role=&quot;region&quot; aria-label=&quot;Carta interactiva de A&ntilde;o Nuevo&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &lt;div id=&quot;envelope-front&quot; class=&quot;card-face envelope-front&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;flap&quot;&gt;&lt;/div&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;div class=&quot;seal&quot;&gt;&#10022;&lt;/div&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;p class=&quot;outside-message&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; feliz a&ntilde;o nuevo queridos compa&ntilde;eros y esperemos juntarnos alg&uacute;n d&iacute;a, ya que estamos grandes y viejos todos jaja</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/p&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;button id=&quot;open-inside-btn&quot; class=&quot;open-cta&quot; type=&quot;button&quot;&gt;Abrir carta&lt;/button&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &lt;/div&gt;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &lt;div id=&quot;letter-inside&quot; class=&quot;card-face letter-inside&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;h1 class=&quot;letter-title&quot;&gt;&iexcl;Feliz A&ntilde;o Nuevo!&lt;/h1&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;p class=&quot;letter-text&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Que este a&ntilde;o traiga salud, risas y buenos momentos para todos. Baja un poco para ver los recuerdos.</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/p&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;button id=&quot;close-card-btn&quot; class=&quot;close-btn&quot; type=&quot;button&quot;&gt;Volver al sobre&lt;/button&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &lt;/div&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &lt;/div&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &lt;/section&gt;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &lt;section class=&quot;below-section&quot; aria-label=&quot;Recuerdos&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &lt;div id=&quot;album-grid&quot; class=&quot;album-grid&quot;&gt;&lt;/div&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &lt;/section&gt;</span></p><p class="c2"><span class="c0">&nbsp; &lt;/main&gt;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &lt;script&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const PHOTOS = [</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231614.jpg&quot;, joke: &quot;Modo inspector de tarea ajena: &#39;&iquest;S&iacute; le entendiste a la pregunta 3?&#39;&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231628.jpg&quot;, joke: &quot;&Aacute;ngulo de c&aacute;mara inclinada para que parezca foto art&iacute;stica de revista.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231646.jpg&quot;, joke: &quot;Cargando energ&iacute;a vital... 1% de bater&iacute;a y 99% de sue&ntilde;o en el cami&oacute;n.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231729.jpg&quot;, joke: &quot;Mirada de &#39;yo no fui, el pupitre ya estaba as&iacute; cuando llegu&eacute;&#39;.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231747.jpg&quot;, joke: &quot;Cuando el filtro te sube el zoom pero te baja la seriedad.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231756.jpg&quot;, joke: &quot;Revisando si ya depositaron o solo fingiendo que hay tarea importante.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231817.jpg&quot;, joke: &quot;Chef de guardia del sal&oacute;n: hoy el men&uacute; es puro chisme reci&eacute;n salido.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231822.jpg&quot;, joke: &quot;Viajero del tiempo en transporte p&uacute;blico escuchando el temazo de su vida.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231828.jpg&quot;, joke: &quot;Pose de portada de &aacute;lbum indie antes de entrar a clase.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231838.jpg&quot;, joke: &quot;Camuflaje nivel experto con cinta rosa: nadie notar&aacute; que no estudi&eacute;.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231846.jpg&quot;, joke: &quot;Aerodin&aacute;mica m&aacute;xima: cero resistencia al viento y m&aacute;xima risa.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231852.jpg&quot;, joke: &quot;Paz y amor, l&aacute;piz en mano y cuaderno con apuntes en modo decoraci&oacute;n.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231900.jpg&quot;, joke: &quot;Sonrisa de &#39;ya casi suena el timbre, aguanta tantito&#39;.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231904.jpg&quot;, joke: &quot;El fot&oacute;grafo oficial tap&aacute;ndose la cara para no salir en su propia foto.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231909.jpg&quot;, joke: &quot;Risa malvada porque acaban de cancelar el examen... o eso creemos.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231925.jpg&quot;, joke: &quot;Perfil legendario del profe explicando lo que parec&iacute;a f&aacute;cil en el pizarr&oacute;n.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_231939.jpg&quot;, joke: &quot;Contemplando el horizonte y calculando cu&aacute;nto falta para las vacaciones.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_232003.jpg&quot;, joke: &quot;Siesta t&aacute;ctica profesional: no es dormir, es descansar la vista.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_232023.jpg&quot;, joke: &quot;D&uacute;o din&aacute;mico: uno escondiendo la identidad y el otro juzgando en 4K.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_232029.jpg&quot;, joke: &quot;Candado de seguridad m&aacute;xima para que no se escape el buen humor.&quot; },</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; { name: &quot;Screenshot_20261231_232037.jpg&quot;, joke: &quot;Sopa instant&aacute;nea en mano y pose de CEO de las escaleras.&quot; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; ];</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const card3d = document.getElementById(&quot;card-3d&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const envelopeFront = document.getElementById(&quot;envelope-front&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const openInsideBtn = document.getElementById(&quot;open-inside-btn&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const closeCardBtn = document.getElementById(&quot;close-card-btn&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const albumGrid = document.getElementById(&quot;album-grid&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const hugRain = document.getElementById(&quot;hug-rain&quot;);</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function setCardOpen(open) {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; card3d.classList.toggle(&quot;is-open&quot;, open);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; if (open) spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 65);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; envelopeFront.addEventListener(&quot;click&quot;, (e) =&gt; {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; if (e.target.closest(&quot;button&quot;)) return;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; setCardOpen(true);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; });</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; openInsideBtn.addEventListener(&quot;click&quot;, (e) =&gt; { e.stopPropagation(); setCardOpen(true); });</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; closeCardBtn.addEventListener(&quot;click&quot;, () =&gt; setCardOpen(false));</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function createGroupHugSvg(paletteIndex) {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; const palettes = [</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; [&quot;#ff7b89&quot;, &quot;#ffd166&quot;, &quot;#72efdd&quot;, &quot;#a0c4ff&quot;, &quot;#bdb2ff&quot;, &quot;#ffadad&quot;, &quot;#fdffb6&quot;, &quot;#caffbf&quot;],</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; [&quot;#f4a261&quot;, &quot;#e76f51&quot;, &quot;#2a9d8f&quot;, &quot;#e9c46a&quot;, &quot;#8ecae6&quot;, &quot;#ffb703&quot;, &quot;#fb8500&quot;, &quot;#90be6d&quot;],</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; [&quot;#ff99c8&quot;, &quot;#fcf6bd&quot;, &quot;#d0f4de&quot;, &quot;#a9def9&quot;, &quot;#e4c1f9&quot;, &quot;#ffcad4&quot;, &quot;#f1faee&quot;, &quot;#a8dadc&quot;]</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; ];</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; const colors = palettes[paletteIndex % palettes.length];</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; const positions = [18, 52, 86, 120, 154, 188, 222, 256];</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; const people = positions.map((cx, idx) =&gt; {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const color = colors[idx % colors.length];</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const yOffset = idx % 2 === 0 ? 0 : 5;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; return `</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;g transform=&quot;translate(${cx}, ${yOffset})&quot;&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;circle cx=&quot;0&quot; cy=&quot;24&quot; r=&quot;11&quot; fill=&quot;#ffe0bd&quot; stroke=&quot;#2b1d38&quot; stroke-width=&quot;2&quot;/&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;path d=&quot;M-16 68 C-16 42, 16 42, 16 68 Z&quot; fill=&quot;${color}&quot; stroke=&quot;#2b1d38&quot; stroke-width=&quot;2&quot;/&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;path d=&quot;M-14 48 L-28 56 M14 48 L28 56&quot; stroke=&quot;#ffe0bd&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;/&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/g&gt;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; `;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; }).join(&quot;&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; return `&lt;svg width=&quot;112&quot; height=&quot;62&quot; viewBox=&quot;0 0 276 76&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;${people}&lt;/svg&gt;`;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function buildHugRain() {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; hugRain.innerHTML = &quot;&quot;;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; const count = 18;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; for (let i = 0; i &lt; count; i++) {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const drop = document.createElement(&quot;div&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.className = &quot;hug-drop&quot;;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.innerHTML = createGroupHugSvg(i);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.style.left = `${(i * 100) / count + (Math.random() * 4 - 2)}%`;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.style.setProperty(&quot;--drift&quot;, `${(Math.random() * 140 - 70).toFixed(0)}px`);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.style.setProperty(&quot;--rot-start&quot;, `${(Math.random() * 24 - 12).toFixed(1)}deg`);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.style.setProperty(&quot;--rot-end&quot;, `${(Math.random() * 24 - 12).toFixed(1)}deg`);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const duration = 7 + Math.random() * 7;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.style.animationDuration = `${duration.toFixed(2)}s`;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; drop.style.animationDelay = `${(-Math.random() * duration).toFixed(2)}s`;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; hugRain.appendChild(drop);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function buildAlbum() {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; albumGrid.innerHTML = &quot;&quot;;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; PHOTOS.forEach((item) =&gt; {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const card = document.createElement(&quot;article&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; card.className = &quot;photo-card&quot;;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const frame = document.createElement(&quot;div&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; frame.className = &quot;photo-frame&quot;;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const img = document.createElement(&quot;img&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; img.src = item.name;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; img.alt = item.joke;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; img.loading = &quot;lazy&quot;;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; frame.appendChild(img);</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const caption = document.createElement(&quot;div&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; caption.className = &quot;photo-caption&quot;;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; caption.textContent = item.joke;</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; card.append(frame, caption);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; albumGrid.appendChild(card);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; });</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const canvas = document.getElementById(&quot;fx-canvas&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const ctx = canvas.getContext(&quot;2d&quot;);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; const particles = [];</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function resizeCanvas() {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; canvas.width = window.innerWidth;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; canvas.height = window.innerHeight;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; window.addEventListener(&quot;resize&quot;, resizeCanvas);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; resizeCanvas();</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function spawnBurst(x, y, count = 55) {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; const palette = [&quot;#f5c96b&quot;, &quot;#ffe8ad&quot;, &quot;#ff6b81&quot;, &quot;#72efdd&quot;, &quot;#a0c4ff&quot;, &quot;#ffffff&quot;];</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; for (let i = 0; i &lt; count; i++) {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const speed = 2.2 + Math.random() * 6.5;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; particles.push({</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; x, y,</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; vx: Math.cos(angle) * speed,</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; vy: Math.sin(angle) * speed - 1.4,</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; size: 2.5 + Math.random() * 4.5,</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; color: palette[Math.floor(Math.random() * palette.length)],</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; alpha: 1,</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; decay: 0.012 + Math.random() * 0.015,</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; gravity: 0.08</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; });</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; function animateFx() {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; ctx.clearRect(0, 0, canvas.width, canvas.height);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; for (let i = particles.length - 1; i &gt;= 0; i--) {</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; const p = particles[i];</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; p.x += p.vx;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; p.y += p.vy;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; p.vy += p.gravity;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; p.alpha -= p.decay;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; if (p.alpha &lt;= 0) { particles.splice(i, 1); continue; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.save();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.globalAlpha = Math.max(0, p.alpha);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.fillStyle = p.color;</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.beginPath();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.fill();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; &nbsp; ctx.restore();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; }</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; &nbsp; requestAnimationFrame(animateFx);</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; }</span></p><p class="c1"><span class="c0"></span></p><p class="c2"><span class="c0">&nbsp; &nbsp; buildHugRain();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; buildAlbum();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; animateFx();</span></p><p class="c2"><span class="c0">&nbsp; &nbsp; spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 50);</span></p><p class="c2"><span class="c0">&nbsp; &lt;/script&gt;</span></p><p class="c2"><span class="c0">&lt;/body&gt;</span></p><p class="c2"><span class="c0">&lt;/html&gt;</span></p><p class="c1"><span class="c0"></span></p></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta Interactiva de Año Nuevo</title>
+  <style>
+    :root {
+      --bg-1: #090d1a;
+      --gold: #f5c96b;
+      --gold-soft: #ffe8ad;
+      --paper: #fffaf0;
+      --ink: #221c29;
+      --accent: #d9485f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1d2240 0%, var(--bg-1) 58%, #05070e 100%);
+      color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #hug-rain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hug-drop {
+      position: absolute;
+      top: -120px;
+      will-change: transform;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+      animation: hugFall linear infinite;
+    }
+
+    @keyframes hugFall {
+      0% { transform: translate3d(0, -120px, 0) rotate(var(--rot-start, -8deg)); opacity: 0; }
+      10% { opacity: 0.96; }
+      90% { opacity: 0.96; }
+      100% { transform: translate3d(var(--drift, 40px), calc(100vh + 160px), 0) rotate(var(--rot-end, 12deg)); opacity: 0; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 18px 96px;
+      gap: 44px;
+    }
+
+    .stage {
+      width: min(760px, 95vw);
+      perspective: 1600px;
+      margin-top: 24px;
+    }
+
+    .card-3d {
+      width: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-face {
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .envelope-front {
+      background: linear-gradient(160deg, #2b1d38 0%, #1b172b 55%, #121020 100%);
+      border: 2px solid rgba(245, 201, 107, 0.55);
+      padding: 68px 28px 54px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #b52b45 0%, #7c182c 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid var(--gold);
+      pointer-events: none;
+    }
+
+    .seal {
+      width: 78px;
+      height: 78px;
+      margin: 28px auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff8394, var(--accent) 65%, #7c182c 100%);
+      border: 3px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      box-shadow: 0 10px 28px rgba(217, 72, 95, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .outside-message {
+      font-size: clamp(1.25rem, 3vw, 1.9rem);
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--gold-soft);
+      max-width: 620px;
+      margin: 0 auto 26px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .open-cta {
+      appearance: none;
+      border: 1px solid rgba(255, 224, 150, 0.7);
+      background: linear-gradient(135deg, #e05263, #b52b45);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .letter-inside {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotateY(180deg);
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--gold);
+      padding: 36px 28px 40px;
+      visibility: hidden;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .card-3d.is-open { transform: rotateY(180deg); }
+    .card-3d.is-open .envelope-front { visibility: hidden; pointer-events: none; }
+    .card-3d.is-open .letter-inside { position: relative; visibility: visible; pointer-events: auto; }
+
+    .letter-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      color: #7c182c;
+    }
+
+    .letter-text {
+      margin: 0 auto 22px;
+      max-width: 560px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .close-btn {
+      appearance: none;
+      border: 1px solid rgba(124, 24, 44, 0.35);
+      background: #fff4dc;
+      color: #7c182c;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .below-section {
+      width: min(920px, 95vw);
+      position: relative;
+      z-index: 4;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid rgba(245, 201, 107, 0.65);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #181824;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+  <div id="hug-rain" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="stage">
+      <div id="card-3d" class="card-3d" role="region" aria-label="Carta interactiva de Año Nuevo">
+        <div id="envelope-front" class="card-face envelope-front">
+          <div class="flap"></div>
+          <div class="seal">✦</div>
+          <p class="outside-message">
+            feliz año nuevo queridos compañeros y esperemos juntarnos algún día, ya que estamos grandes y viejos todos jaja
+          </p>
+          <button id="open-inside-btn" class="open-cta" type="button">Abrir carta</button>
+        </div>
+
+        <div id="letter-inside" class="card-face letter-inside">
+          <h1 class="letter-title">¡Feliz Año Nuevo!</h1>
+          <p class="letter-text">
+            Que este año traiga salud, risas y buenos momentos para todos. Baja un poco para ver los recuerdos.
+          </p>
+          <button id="close-card-btn" class="close-btn" type="button">Volver al sobre</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="below-section" aria-label="Recuerdos">
+      <div id="album-grid" class="album-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const PHOTOS = [
+      { name: "Screenshot_20261231_231614.jpg", joke: "Modo inspector de tarea ajena: '¿Sí le entendiste a la pregunta 3?'" },
+      { name: "Screenshot_20261231_231628.jpg", joke: "Ángulo de cámara inclinada para que parezca foto artística de revista." },
+      { name: "Screenshot_20261231_231646.jpg", joke: "Cargando energía vital... 1% de batería y 99% de sueño en el camión." },
+      { name: "Screenshot_20261231_231729.jpg", joke: "Mirada de 'yo no fui, el pupitre ya estaba así cuando llegué'." },
+      { name: "Screenshot_20261231_231747.jpg", joke: "Cuando el filtro te sube el zoom pero te baja la seriedad." },
+      { name: "Screenshot_20261231_231756.jpg", joke: "Revisando si ya depositaron o solo fingiendo que hay tarea importante." },
+      { name: "Screenshot_20261231_231817.jpg", joke: "Chef de guardia del salón: hoy el menú es puro chisme recién salido." },
+      { name: "Screenshot_20261231_231822.jpg", joke: "Viajero del tiempo en transporte público escuchando el temazo de su vida." },
+      { name: "Screenshot_20261231_231828.jpg", joke: "Pose de portada de álbum indie antes de entrar a clase." },
+      { name: "Screenshot_20261231_231838.jpg", joke: "Camuflaje nivel experto con cinta rosa: nadie notará que no estudié." },
+      { name: "Screenshot_20261231_231846.jpg", joke: "Aerodinámica máxima: cero resistencia al viento y máxima risa." },
+      { name: "Screenshot_20261231_231852.jpg", joke: "Paz y amor, lápiz en mano y cuaderno con apuntes en modo decoración." },
+      { name: "Screenshot_20261231_231900.jpg", joke: "Sonrisa de 'ya casi suena el timbre, aguanta tantito'." },
+      { name: "Screenshot_20261231_231904.jpg", joke: "El fotógrafo oficial tapándose la cara para no salir en su propia foto." },
+      { name: "Screenshot_20261231_231909.jpg", joke: "Risa malvada porque acaban de cancelar el examen... o eso creemos." },
+      { name: "Screenshot_20261231_231925.jpg", joke: "Perfil legendario del profe explicando lo que parecía fácil en el pizarrón." },
+      { name: "Screenshot_20261231_231939.jpg", joke: "Contemplando el horizonte y calculando cuánto falta para las vacaciones." },
+      { name: "Screenshot_20261231_232003.jpg", joke: "Siesta táctica profesional: no es dormir, es descansar la vista." },
+      { name: "Screenshot_20261231_232023.jpg", joke: "Dúo dinámico: uno escondiendo la identidad y el otro juzgando en 4K." },
+      { name: "Screenshot_20261231_232029.jpg", joke: "Candado de seguridad máxima para que no se escape el buen humor." },
+      { name: "Screenshot_20261231_232037.jpg", joke: "Sopa instantánea en mano y pose de CEO de las escaleras." }
+    ];
+
+    const card3d = document.getElementById("card-3d");
+    const envelopeFront = document.getElementById("envelope-front");
+    const openInsideBtn = document.getElementById("open-inside-btn");
+    const closeCardBtn = document.getElementById("close-card-btn");
+    const albumGrid = document.getElementById("album-grid");
+    const hugRain = document.getElementById("hug-rain");
+
+    function setCardOpen(open) {
+      card3d.classList.toggle("is-open", open);
+      if (open) spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 65);
+    }
+
+    envelopeFront.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      setCardOpen(true);
+    });
+    openInsideBtn.addEventListener("click", (e) => { e.stopPropagation(); setCardOpen(true); });
+    closeCardBtn.addEventListener("click", () => setCardOpen(false));
+
+    function createGroupHugSvg(paletteIndex) {
+      const palettes = [
+        ["#ff7b89", "#ffd166", "#72efdd", "#a0c4ff", "#bdb2ff", "#ffadad", "#fdffb6", "#caffbf"],
+        ["#f4a261", "#e76f51", "#2a9d8f", "#e9c46a", "#8ecae6", "#ffb703", "#fb8500", "#90be6d"],
+        ["#ff99c8", "#fcf6bd", "#d0f4de", "#a9def9", "#e4c1f9", "#ffcad4", "#f1faee", "#a8dadc"]
+      ];
+      const colors = palettes[paletteIndex % palettes.length];
+      const positions = [18, 52, 86, 120, 154, 188, 222, 256];
+      const people = positions.map((cx, idx) => {
+        const color = colors[idx % colors.length];
+        const yOffset = idx % 2 === 0 ? 0 : 5;
+        return `
+          <g transform="translate(${cx}, ${yOffset})">
+            <circle cx="0" cy="24" r="11" fill="#ffe0bd" stroke="#2b1d38" stroke-width="2"/>
+            <path d="M-16 68 C-16 42, 16 42, 16 68 Z" fill="${color}" stroke="#2b1d38" stroke-width="2"/>
+            <path d="M-14 48 L-28 56 M14 48 L28 56" stroke="#ffe0bd" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        `;
+      }).join("");
+      return `<svg width="112" height="62" viewBox="0 0 276 76" xmlns="http://www.w3.org/2000/svg">${people}</svg>`;
+    }
+
+    function buildHugRain() {
+      hugRain.innerHTML = "";
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const drop = document.createElement("div");
+        drop.className = "hug-drop";
+        drop.innerHTML = createGroupHugSvg(i);
+        drop.style.left = `${(i * 100) / count + (Math.random() * 4 - 2)}%`;
+        drop.style.setProperty("--drift", `${(Math.random() * 140 - 70).toFixed(0)}px`);
+        drop.style.setProperty("--rot-start", `${(Math.random() * 24 - 12).toFixed(1)}deg`);
+        drop.style.setProperty("--rot-end", `${(Math.random() * 24 - 12).toFixed(1)}deg`);
+        const duration = 7 + Math.random() * 7;
+        drop.style.animationDuration = `${duration.toFixed(2)}s`;
+        drop.style.animationDelay = `${(-Math.random() * duration).toFixed(2)}s`;
+        hugRain.appendChild(drop);
+      }
+    }
+
+    function buildAlbum() {
+      albumGrid.innerHTML = "";
+      PHOTOS.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
+
+        const img = document.createElement("img");
+        img.src = item.name;
+        img.alt = item.joke;
+        img.loading = "lazy";
+
+        frame.appendChild(img);
+
+        const caption = document.createElement("div");
+        caption.className = "photo-caption";
+        caption.textContent = item.joke;
+
+        card.append(frame, caption);
+        albumGrid.appendChild(card);
+      });
+    }
+
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function spawnBurst(x, y, count = 55) {
+      const palette = ["#f5c96b", "#ffe8ad", "#ff6b81", "#72efdd", "#a0c4ff", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 2.2 + Math.random() * 6.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.4,
+          size: 2.5 + Math.random() * 4.5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.015,
+          gravity: 0.08
+        });
+      }
+    }
+
+    function animateFx() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateFx);
+    }
+
+    buildHugRain();
+    buildAlbum();
+    animateFx();
+    spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 50);
+  </script>
+</body>
+</html>
